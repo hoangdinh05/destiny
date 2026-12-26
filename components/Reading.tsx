@@ -27,7 +27,7 @@ export function Reading({ places, traits, hasAi, today, left: start }: { left: n
     <>
       {(!done || editing) && <div className="hero">
         <div className="hero-in">
-          {!done && <div className="intro"><h1>Một ngày sinh, mười ba cách đọc</h1><p>Nhập thông tin để có báo cáo 16 phần. Chưa biết giờ sinh vẫn xem được.</p></div>}
+          {!done && <div className="intro"><h1>Xem mệnh lý theo ngày sinh</h1><p>Tử Vi, Bát Tự, chiêm tinh, thần số và 9 hệ khác. Chưa biết giờ sinh vẫn xem được.</p></div>}
           <form className="sheet" onSubmit={e => { e.preventDefault(); void create(); }}>
             <PersonFields legend="Người được xem" value={person} onChange={setPerson} places={places} traits={traits} />
             <div className="actions"><button className="main" disabled={task !== ''}>{task === 'report' ? 'Đang lập lá số…' : 'Lập báo cáo'}</button>{done && <button type="button" className="quiet" onClick={() => { setPerson(done.for); setEditing(false); }}>Giữ báo cáo cũ</button>}{(!done || editing) && alert}<Left n={left} /></div>
