@@ -8,6 +8,6 @@ dist/
 .DS_Store
 node_modules
 # báo cáo có thông tin cá nhân
-bao-cao/
+/bao-cao/
 # kiểm tra đối chiếu bằng ngày sinh người thật
 *.private.test.ts
