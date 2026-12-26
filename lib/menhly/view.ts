@@ -8,5 +8,5 @@ export interface PalaceView {
   ages: string; years: string; reading: string;
 }
 export interface ChartView { cuc: string; yearName: string; lifeRuler: string; bodyRuler: string; bodyIn: string; palaces: PalaceView[] }
-export interface ReportView { title: string; subtitle: string; fileName: string; sections: Section[]; warnings: string[]; cards: DayCard[]; /** chỉ có khi xem một người và biết giờ sinh */ chart: ChartView | null }
+export interface ReportView { title: string; subtitle: string; fileName: string; sections: Section[]; warnings: string[]; cards: DayCard[]; /** chỉ có khi xem một người và biết giờ sinh */ chart: ChartView | null; /** số người mới còn xem được hôm nay, null khi không giới hạn */ left?: number | null }
 export interface CompatView extends ReportView { percent: number; low: number; high: number; label: string }

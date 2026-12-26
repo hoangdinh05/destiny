@@ -33,8 +33,9 @@ Sao chép `.env.example` thành `.env.local` và điền khóa. AI viết thêm 
 
 1. Đẩy đúng bản đang chạy lên kho công khai; chân trang có sẵn liên kết tới [mã nguồn](https://github.com/hoangdinh05/destiny), theo yêu cầu của AGPL. Dùng kho khác thì đặt `NEXT_PUBLIC_SOURCE_URL`.
 2. Chỉnh `AI_CALLS_PER_PERSON` và `AI_CALLS_PER_DAY` thấp hơn hạn mức của dịch vụ AI.
+3. `CHARTS_PER_DEVICE` là số người mới mỗi máy xem được trong một ngày (trên Vercel mặc định 5), `CHARTS_PER_NETWORK` là mức cho mỗi địa chỉ mạng (mặc định 40).
 
-Bộ đếm lượt nằm trong bộ nhớ của một tiến trình và nhận người dùng theo địa chỉ mạng do proxy gửi. Chạy nhiều máy chủ hoặc kiểu serverless thì cần chuyển bộ đếm sang kho dùng chung.
+Lượt của từng máy đếm bằng cookie, nên xóa cookie là đếm lại. Bộ đếm theo mạng và bộ đếm AI chung nằm trong bộ nhớ của một tiến trình và nhận người dùng theo địa chỉ mạng do proxy gửi. Chạy nhiều máy chủ hoặc kiểu serverless thì cần chuyển bộ đếm sang kho dùng chung.
 
 ## Mã nguồn
 

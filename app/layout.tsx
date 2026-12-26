@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Nav />
         </div></header>
         <main>{children}</main>
-        <footer className="foot">Kết quả để tham khảo và suy ngẫm, không thay cho lời khuyên y tế, pháp lý hay tài chính. Điểm số là thang tự đặt, không phải xác suất. Trang này không lưu dữ liệu bạn nhập. Phần mềm tự do theo giấy phép AGPL-3.0: <a href={source}>xem mã nguồn</a>.</footer>
+        <footer className="foot">Kết quả để tham khảo và suy ngẫm, không thay cho lời khuyên y tế, pháp lý hay tài chính. Điểm số là thang tự đặt, không phải xác suất. Trang này không lưu dữ liệu bạn nhập, chỉ dùng một cookie để đếm lượt xem trong ngày, tự hết hạn lúc nửa đêm. Phần mềm tự do theo giấy phép AGPL-3.0: <a href={source}>xem mã nguồn</a>.</footer>
       </body>
     </html>
   );

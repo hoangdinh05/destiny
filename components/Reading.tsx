@@ -4,18 +4,19 @@ import type { ReportView } from '@/lib/menhly/view';
 import { download, post } from './api';
 import { Ask } from './Ask';
 import { Emblem, SYSTEMS } from './Emblem';
+import { Left } from './Left';
 import { EMPTY, PersonFields, type Person, type Trait } from './PersonFields';
 import { ReportPanel } from './ReportPanel';
 import { SkyWheel } from './Sky';
 
 type Task = '' | 'report' | 'word' | 'ai';
 type Sections = Record<string, string>;
-export function Reading({ places, traits, hasAi, today }: { today: string; places: string[]; traits: Trait[]; hasAi: boolean }) {
-  const [person, setPerson] = useState<Person>(EMPTY), [task, setTask] = useState<Task>(''), [error, setError] = useState(''), [editing, setEditing] = useState(false);
+export function Reading({ places, traits, hasAi, today, left: start }: { left: number | null; today: string; places: string[]; traits: Trait[]; hasAi: boolean }) {
+  const [person, setPerson] = useState<Person>(EMPTY), [task, setTask] = useState<Task>(''), [left, setLeft] = useState(start), [error, setError] = useState(''), [editing, setEditing] = useState(false);
   /* `for` là dữ liệu đã dùng để lập báo cáo, nên sửa biểu mẫu không làm lệch tệp Word hay phần hỏi đáp. */
   const [done, setDone] = useState<{ id: number; for: Person; ai: Sections; view: ReportView } | null>(null);
   async function run(kind: Task, work: () => Promise<void>) { setTask(kind); setError(''); try { await work(); } catch (e) { setError((e as Error).message); } setTask(''); }
-  const create = () => run('report', async () => { const view = await post<ReportView>('/api/bao-cao', { person }); setDone({ id: Date.now(), for: person, ai: {}, view }); setEditing(false); });
+  const create = () => run('report', async () => { const view = await post<ReportView>('/api/bao-cao', { person }); setLeft(view.left ?? null); setDone({ id: Date.now(), for: person, ai: {}, view }); setEditing(false); });
   const expand = () => run('ai', async () => {
     const { sections, errors } = await post<{ sections: Sections; errors: string[] }>('/api/luan-giai', { person: done!.for });
     const view = await post<ReportView>('/api/bao-cao', { person: done!.for, ai: sections });
@@ -29,7 +30,7 @@ export function Reading({ places, traits, hasAi, today }: { today: string; place
           {!done && <div className="intro"><h1>Một ngày sinh, mười ba cách đọc</h1><p>Nhập thông tin để có báo cáo 16 phần. Chưa biết giờ sinh vẫn xem được.</p></div>}
           <form className="sheet" onSubmit={e => { e.preventDefault(); void create(); }}>
             <PersonFields legend="Người được xem" value={person} onChange={setPerson} places={places} traits={traits} />
-            <div className="actions"><button className="main" disabled={task !== ''}>{task === 'report' ? 'Đang lập lá số…' : 'Lập báo cáo'}</button>{done && <button type="button" className="quiet" onClick={() => { setPerson(done.for); setEditing(false); }}>Giữ báo cáo cũ</button>}{(!done || editing) && alert}</div>
+            <div className="actions"><button className="main" disabled={task !== ''}>{task === 'report' ? 'Đang lập lá số…' : 'Lập báo cáo'}</button>{done && <button type="button" className="quiet" onClick={() => { setPerson(done.for); setEditing(false); }}>Giữ báo cáo cũ</button>}{(!done || editing) && alert}<Left n={left} /></div>
           </form>
           <SkyWheel person={person} today={today} />
         </div>
