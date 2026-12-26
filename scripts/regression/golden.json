@@ -1,0 +1,644 @@
+{
+ "A": {
+  "batTu": [
+   [
+    "Ất Hợi",
+    "Kỷ Mão",
+    "Tân Hợi"
+   ],
+   {
+    "Mộc": 43.3,
+    "Hỏa": 0,
+    "Thổ": 16.7,
+    "Kim": 16.7,
+    "Thủy": 23.3
+   },
+   "Thổ",
+   5
+  ],
+  "amLich": {
+   "year": 1995,
+   "month": 2,
+   "day": 21,
+   "leap": false,
+   "yearName": "Ất Hợi"
+  },
+  "tay": [
+   [
+    "Mặt Trời Bạch Dương 0°06′",
+    "Mặt Trăng Bọ Cạp 25°14′",
+    "Thủy Tinh Song Ngư 9°26′",
+    "Kim Tinh Bảo Bình 21°37′",
+    "Hỏa Tinh Sư Tử 13°14′",
+    "Mộc Tinh Nhân Mã 15°11′",
+    "Thổ Tinh Song Ngư 16°51′",
+    "Thiên Vương Ma Kết 29°38′",
+    "Hải Vương Ma Kết 25°09′",
+    "Diêm Vương Nhân Mã 0°31′",
+    "Bắc Đẩu Bọ Cạp 6°00′",
+    "Nam Đẩu Kim Ngưu 6°00′",
+    "Hắc Nguyệt Song Tử 8°35′"
+   ],
+   null,
+   null,
+   [
+    "00:00 \"Nhân Mã\"",
+    "00:41 \"Ma Kết\"",
+    "02:43 \"Bảo Bình\"",
+    "04:28 \"Song Ngư\"",
+    "06:02 \"Bạch Dương\"",
+    "07:35 \"Kim Ngưu\"",
+    "09:20 \"Song Tử\"",
+    "11:23 \"Cự Giải\"",
+    "13:37 \"Sư Tử\"",
+    "15:51 \"Xử Nữ\"",
+    "18:00 \"Thiên Bình\"",
+    "20:09 \"Bọ Cạp\"",
+    "22:23 \"Nhân Mã\""
+   ],
+   [
+    "00:00 \"Bọ Cạp\"",
+    "19:58 \"Nhân Mã\""
+   ],
+   [
+    {
+     "planet": "Mộc Tinh",
+     "dates": [
+      "2030-12-31"
+     ],
+     "age": 35.8
+    },
+    {
+     "planet": "Thổ Tinh",
+     "dates": [
+      "2054-03-05"
+     ],
+     "age": 59
+    }
+   ]
+  ],
+  "veda": [
+   null,
+   null,
+   [
+    "00:00 {\"sign\":\"Thiên Bình\",\"nakshatra\":\"Vishakha\",\"pada\":2}",
+    "04:01 {\"sign\":\"Thiên Bình\",\"nakshatra\":\"Vishakha\",\"pada\":3}",
+    "09:35 {\"sign\":\"Bọ Cạp\",\"nakshatra\":\"Vishakha\",\"pada\":4}",
+    "15:09 {\"sign\":\"Bọ Cạp\",\"nakshatra\":\"Anuradha\",\"pada\":1}",
+    "20:44 {\"sign\":\"Bọ Cạp\",\"nakshatra\":\"Anuradha\",\"pada\":2}"
+   ],
+   null
+  ],
+  "thatChinh": null,
+  "hd": [
+   "Generator",
+   null,
+   "25/46 | 10/15",
+   [
+    "2–14",
+    "5–15",
+    "10–34"
+   ],
+   [
+    "00:00 \"Generator\""
+   ],
+   [
+    "00:00 \"2/4\"",
+    "09:15 \"2/5\"",
+    "12:16 \"3/5\""
+   ]
+  ],
+  "geneKeys": [
+   25,
+   46,
+   10,
+   15
+  ],
+  "tuVi": [
+   "Thổ ngũ cục Mão: Thìn:Phá Quân Tỵ:Thiên Đồng Ngọ:Vũ Khúc+Thiên Phủ Mùi:Thái Dương+Thái ÂmKỵ Thân:Tham Lang Dậu:Thiên CơLộc+Cự Môn Tuất:Tử ViKhoa+Thiên Tướng Hợi:Thiên LươngQuyền Tý:Thất Sát Sửu: Dần:Liêm Trinh",
+   "Thổ ngũ cục Dần:Liêm Trinh Mão: Thìn:Phá Quân Tỵ:Thiên Đồng Ngọ:Vũ Khúc+Thiên Phủ Mùi:Thái Dương+Thái ÂmKỵ Thân:Tham Lang Dậu:Thiên CơLộc+Cự Môn Tuất:Tử ViKhoa+Thiên Tướng Hợi:Thiên LươngQuyền Tý:Thất Sát Sửu:",
+   "Hỏa lục cục Sửu:Thiên CơLộc Dần:Tử ViKhoa+Thiên Phủ Mão:Thái ÂmKỵ Thìn:Tham Lang Tỵ:Cự Môn Ngọ:Liêm Trinh+Thiên Tướng Mùi:Thiên LươngQuyền Thân:Thất Sát Dậu:Thiên Đồng Tuất:Vũ Khúc Hợi:Thái Dương Tý:Phá Quân",
+   "Hỏa lục cục Tý:Phá Quân Sửu:Thiên CơLộc Dần:Tử ViKhoa+Thiên Phủ Mão:Thái ÂmKỵ Thìn:Tham Lang Tỵ:Cự Môn Ngọ:Liêm Trinh+Thiên Tướng Mùi:Thiên LươngQuyền Thân:Thất Sát Dậu:Thiên Đồng Tuất:Vũ Khúc Hợi:Thái Dương",
+   "Thổ ngũ cục Hợi:Thiên LươngQuyền Tý:Thất Sát Sửu: Dần:Liêm Trinh Mão: Thìn:Phá Quân Tỵ:Thiên Đồng Ngọ:Vũ Khúc+Thiên Phủ Mùi:Thái Dương+Thái ÂmKỵ Thân:Tham Lang Dậu:Thiên CơLộc+Cự Môn Tuất:Tử ViKhoa+Thiên Tướng",
+   "Thổ ngũ cục Tuất:Tử ViKhoa+Thiên Tướng Hợi:Thiên LươngQuyền Tý:Thất Sát Sửu: Dần:Liêm Trinh Mão: Thìn:Phá Quân Tỵ:Thiên Đồng Ngọ:Vũ Khúc+Thiên Phủ Mùi:Thái Dương+Thái ÂmKỵ Thân:Tham Lang Dậu:Thiên CơLộc+Cự Môn",
+   "Thủy nhị cục Dậu:Thiên Tướng Tuất:Thiên CơLộc+Thiên LươngQuyền Hợi:Tử ViKhoa+Thất Sát Tý: Sửu: Dần: Mão:Liêm Trinh+Phá Quân Thìn: Tỵ:Thiên Phủ Ngọ:Thiên Đồng+Thái ÂmKỵ Mùi:Vũ Khúc+Tham Lang Thân:Thái Dương+Cự Môn",
+   "Thủy nhị cục Thân:Thái Dương+Cự Môn Dậu:Thiên Tướng Tuất:Thiên CơLộc+Thiên LươngQuyền Hợi:Tử ViKhoa+Thất Sát Tý: Sửu: Dần: Mão:Liêm Trinh+Phá Quân Thìn: Tỵ:Thiên Phủ Ngọ:Thiên Đồng+Thái ÂmKỵ Mùi:Vũ Khúc+Tham Lang",
+   "Mộc tam cục Mùi:Thiên CơLộc Thân:Tử ViKhoa+Thiên Phủ Dậu:Thái ÂmKỵ Tuất:Tham Lang Hợi:Cự Môn Tý:Liêm Trinh+Thiên Tướng Sửu:Thiên LươngQuyền Dần:Thất Sát Mão:Thiên Đồng Thìn:Vũ Khúc Tỵ:Thái Dương Ngọ:Phá Quân",
+   "Mộc tam cục Ngọ:Phá Quân Mùi:Thiên CơLộc Thân:Tử ViKhoa+Thiên Phủ Dậu:Thái ÂmKỵ Tuất:Tham Lang Hợi:Cự Môn Tý:Liêm Trinh+Thiên Tướng Sửu:Thiên LươngQuyền Dần:Thất Sát Mão:Thiên Đồng Thìn:Vũ Khúc Tỵ:Thái Dương",
+   "Kim tứ cục Tỵ:Thiên LươngQuyền Ngọ:Thất Sát Mùi: Thân:Liêm Trinh Dậu: Tuất:Phá Quân Hợi:Thiên Đồng Tý:Vũ Khúc+Thiên Phủ Sửu:Thái Dương+Thái ÂmKỵ Dần:Tham Lang Mão:Thiên CơLộc+Cự Môn Thìn:Tử ViKhoa+Thiên Tướng",
+   "Kim tứ cục Thìn:Tử ViKhoa+Thiên Tướng Tỵ:Thiên LươngQuyền Ngọ:Thất Sát Mùi: Thân:Liêm Trinh Dậu: Tuất:Phá Quân Hợi:Thiên Đồng Tý:Vũ Khúc+Thiên Phủ Sửu:Thái Dương+Thái ÂmKỵ Dần:Tham Lang Mão:Thiên CơLộc+Cự Môn"
+  ],
+  "dich": [
+   "Hỏa Lôi Phệ Hạp 6",
+   "Hỏa Phong Đỉnh 1",
+   "Hỏa Thủy Vị Tế 2",
+   "Hỏa Sơn Lữ 3",
+   "Hỏa Địa Tấn 4",
+   "Hỏa Thiên Đại Hữu 5",
+   "Hỏa Trạch Khuê 6",
+   "Thuần Ly 1",
+   "Hỏa Lôi Phệ Hạp 2",
+   "Hỏa Phong Đỉnh 3",
+   "Hỏa Thủy Vị Tế 4",
+   "Hỏa Sơn Lữ 5"
+  ],
+  "kyMon": [
+   {
+    "term": "Xuân Phân",
+    "yin": false,
+    "yuan": "Thượng nguyên",
+    "ju": 3
+   },
+   [
+    "Đông Bắc Tử",
+    "Tây Khai",
+    "Đông Nam Sinh",
+    "Nam Kinh",
+    "Tây Đỗ",
+    "Đông Nam Đỗ",
+    "Tây Bắc Khai",
+    "Tây Nam Kinh",
+    "Bắc Kinh",
+    "Nam Khai",
+    "Đông Sinh",
+    "Đông Nam Tử"
+   ]
+  ],
+  "maya": [
+   175,
+   227
+  ],
+  "cuuTinh": [
+   5,
+   1,
+   "Khảm"
+  ]
+ },
+ "B": {
+  "batTu": [
+   [
+    "Canh Ngọ",
+    "Đinh Hợi",
+    "Giáp Thìn",
+    "Kỷ Tỵ"
+   ],
+   {
+    "Mộc": 20,
+    "Hỏa": 28.7,
+    "Thổ": 25,
+    "Kim": 16.3,
+    "Thủy": 10
+   },
+   "Thủy",
+   0.8
+  ],
+  "amLich": {
+   "year": 1990,
+   "month": 10,
+   "day": 19,
+   "leap": false,
+   "yearName": "Canh Ngọ"
+  },
+  "tay": [
+   [
+    "Mặt Trời Nhân Mã 12°41′",
+    "Mặt Trăng Cự Giải 21°48′",
+    "Thủy Tinh Ma Kết 3°38′",
+    "Kim Tinh Nhân Mã 20°57′",
+    "Hỏa Tinh Song Tử 2°43′",
+    "Mộc Tinh Sư Tử 13°33′",
+    "Thổ Tinh Ma Kết 22°43′",
+    "Thiên Vương Ma Kết 8°09′",
+    "Hải Vương Ma Kết 13°08′",
+    "Diêm Vương Bọ Cạp 18°41′",
+    "Bắc Đẩu Ma Kết 28°54′",
+    "Nam Đẩu Cự Giải 28°54′",
+    "Hắc Nguyệt Nhân Mã 14°14′"
+   ],
+   {
+    "position": "Ma Kết 27°29′",
+    "sign": "Ma Kết"
+   },
+   {
+    "position": "Bọ Cạp 10°13′",
+    "sign": "Bọ Cạp"
+   },
+   [],
+   [],
+   [
+    {
+     "planet": "Mộc Tinh",
+     "dates": [
+      "2038-08-15"
+     ],
+     "age": 47.7
+    },
+    {
+     "planet": "Thổ Tinh",
+     "dates": [
+      "2049-02-15",
+      "2049-08-04",
+      "2049-11-13"
+     ],
+     "age": 58.2
+    }
+   ]
+  ],
+  "veda": [
+   {
+    "position": "Ma Kết 3°45′",
+    "sign": "Ma Kết",
+    "lord": "Thổ Tinh"
+   },
+   {
+    "name": "Punarvasu",
+    "pada": 3,
+    "lord": "Mộc Tinh"
+   },
+   [],
+   [
+    "Mộc Tinh 1990-12-05",
+    "Thổ Tinh 1997-03-25",
+    "Thủy Tinh 2016-03-25",
+    "Kế Đô 2033-03-25",
+    "Kim Tinh 2040-03-25",
+    "Mặt Trời 2060-03-25",
+    "Mặt Trăng 2066-03-25",
+    "Hỏa Tinh 2076-03-25",
+    "La Hầu 2083-03-26"
+   ]
+  ],
+  "thatChinh": {
+   "position": "Ma Kết 3°45′",
+   "branch": "Sửu",
+   "mansion": "Đẩu Mộc Giải (giải trãi)",
+   "ruler": "Thổ Tinh"
+  },
+  "hd": [
+   "Projector",
+   "2/4",
+   "5/35 | 64/63",
+   [
+    "7–31",
+    "10–20"
+   ],
+   [],
+   []
+  ],
+  "geneKeys": [
+   5,
+   35,
+   64,
+   63
+  ],
+  "tuVi": [
+   "Mộc tam cục Ngọ:Vũ KhúcQuyền+Thiên Phủ Mùi:Thái DươngLộc+Thái ÂmKỵ Thân:Tham Lang Dậu:Thiên Cơ+Cự Môn Tuất:Tử Vi+Thiên Tướng Hợi:Thiên Lương Tý:Thất Sát Sửu: Dần:Liêm Trinh Mão: Thìn:Phá Quân Tỵ:Thiên ĐồngKhoa"
+  ],
+  "dich": [
+   "Lôi Trạch Quy Muội",
+   6,
+   "Hỏa Trạch Khuê",
+   "Phong Thiên Tiểu Súc",
+   "Thuần Càn"
+  ],
+  "kyMon": [
+   {
+    "term": "Tiểu Tuyết",
+    "yin": true,
+    "yuan": "Hạ nguyên",
+    "ju": 2
+   },
+   []
+  ],
+  "maya": [
+   168,
+   221
+  ],
+  "cuuTinh": [
+   1,
+   8,
+   "Khảm"
+  ]
+ },
+ "C": {
+  "batTu": [
+   [
+    "Mậu Thìn",
+    "Kỷ Mùi",
+    "Canh Ngọ",
+    "Đinh Hợi"
+   ],
+   {
+    "Mộc": 8.8,
+    "Hỏa": 25,
+    "Thổ": 43.8,
+    "Kim": 12.5,
+    "Thủy": 10
+   },
+   "Thủy",
+   2.6
+  ],
+  "amLich": {
+   "year": 1988,
+   "month": 6,
+   "day": 1,
+   "leap": false,
+   "yearName": "Mậu Thìn"
+  },
+  "tay": [
+   [
+    "Mặt Trời Cự Giải 22°20′",
+    "Mặt Trăng Sư Tử 0°01′",
+    "Thủy Tinh Cự Giải 3°16′",
+    "Kim Tinh Song Tử 15°43′",
+    "Hỏa Tinh Bạch Dương 0°20′",
+    "Mộc Tinh Kim Ngưu 28°41′",
+    "Thổ Tinh Nhân Mã 27°33′",
+    "Thiên Vương Nhân Mã 28°05′",
+    "Hải Vương Ma Kết 8°26′",
+    "Diêm Vương Bọ Cạp 9°46′",
+    "Bắc Đẩu Song Ngư 15°14′",
+    "Nam Đẩu Xử Nữ 15°14′",
+    "Hắc Nguyệt Xử Nữ 6°50′"
+   ],
+   {
+    "position": "Song Ngư 8°10′",
+    "sign": "Song Ngư"
+   },
+   {
+    "position": "Nhân Mã 14°25′",
+    "sign": "Nhân Mã"
+   },
+   [],
+   [],
+   [
+    {
+     "planet": "Mộc Tinh",
+     "dates": [
+      "2036-05-04"
+     ],
+     "age": 47.8
+    },
+    {
+     "planet": "Thổ Tinh",
+     "dates": [
+      "2047-01-02"
+     ],
+     "age": 58.5
+    }
+   ]
+  ],
+  "veda": [
+   {
+    "position": "Bảo Bình 14°28′",
+    "sign": "Bảo Bình",
+    "lord": "Thổ Tinh"
+   },
+   {
+    "name": "Pushya",
+    "pada": 1,
+    "lord": "Thổ Tinh"
+   },
+   [],
+   [
+    "Thổ Tinh 1988-07-14",
+    "Thủy Tinh 2003-04-05",
+    "Kế Đô 2020-04-05",
+    "Kim Tinh 2027-04-05",
+    "Mặt Trời 2047-04-05",
+    "Mặt Trăng 2053-04-05",
+    "Hỏa Tinh 2063-04-05",
+    "La Hầu 2070-04-05",
+    "Mộc Tinh 2088-04-05"
+   ]
+  ],
+  "thatChinh": {
+   "position": "Bảo Bình 14°28′",
+   "branch": "Tý",
+   "mansion": "Nguy Nguyệt Yến (én)",
+   "ruler": "Thổ Tinh"
+  },
+  "hd": [
+   "Manifestor",
+   "2/4",
+   "62/61 | 42/32",
+   [
+    "11–56",
+    "24–61",
+    "25–51",
+    "35–36"
+   ],
+   [],
+   []
+  ],
+  "geneKeys": [
+   62,
+   61,
+   42,
+   32
+  ],
+  "tuVi": [
+   "Mộc tam cục Thân:Liêm Trinh Dậu: Tuất:Phá Quân Hợi:Thiên Đồng Tý:Vũ Khúc+Thiên Phủ Sửu:Thái Dương+Thái ÂmQuyền Dần:Tham LangLộc Mão:Thiên CơKỵ+Cự Môn Thìn:Tử Vi+Thiên Tướng Tỵ:Thiên Lương Ngọ:Thất Sát Mùi:"
+  ],
+  "dich": [
+   "Lôi Địa Dự",
+   6,
+   "Hỏa Địa Tấn",
+   "Sơn Lôi Di",
+   "Lôi Địa Dự"
+  ],
+  "kyMon": [
+   {
+    "term": "Tiểu Thử",
+    "yin": true,
+    "yuan": "Trung nguyên",
+    "ju": 2
+   },
+   []
+  ],
+  "maya": [
+   74,
+   127
+  ],
+  "cuuTinh": [
+   3,
+   9,
+   "Chấn"
+  ]
+ },
+ "D": {
+  "batTu": [
+   [
+    "Tân Tỵ",
+    "Đinh Dậu",
+    "Mậu Tuất"
+   ],
+   {
+    "Mộc": 0,
+    "Hỏa": 28.3,
+    "Thổ": 28.3,
+    "Kim": 43.3,
+    "Thủy": 0
+   },
+   "Thủy",
+   8.2
+  ],
+  "amLich": {
+   "year": 2001,
+   "month": 8,
+   "day": 16,
+   "leap": false,
+   "yearName": "Tân Tỵ"
+  },
+  "tay": [
+   [
+    "Mặt Trời Thiên Bình 9°04′",
+    "Mặt Trăng Bạch Dương 4°58′",
+    "Thủy Tinh Thiên Bình 29°40′",
+    "Kim Tinh Xử Nữ 13°36′",
+    "Hỏa Tinh Ma Kết 13°19′",
+    "Mộc Tinh Cự Giải 14°07′",
+    "Thổ Tinh Song Tử 14°56′",
+    "Thiên Vương Bảo Bình 21°14′",
+    "Hải Vương Bảo Bình 6°03′",
+    "Diêm Vương Nhân Mã 12°57′",
+    "Bắc Đẩu Cự Giải 0°57′",
+    "Nam Đẩu Ma Kết 0°57′",
+    "Hắc Nguyệt Song Ngư 4°31′"
+   ],
+   null,
+   null,
+   [
+    "00:00 \"Cự Giải\"",
+    "00:48 \"Sư Tử\"",
+    "03:02 \"Xử Nữ\"",
+    "05:11 \"Thiên Bình\"",
+    "07:20 \"Bọ Cạp\"",
+    "09:34 \"Nhân Mã\"",
+    "11:48 \"Ma Kết\"",
+    "13:50 \"Bảo Bình\"",
+    "15:35 \"Song Ngư\"",
+    "17:09 \"Bạch Dương\"",
+    "18:43 \"Kim Ngưu\"",
+    "20:28 \"Song Tử\"",
+    "22:30 \"Cự Giải\""
+   ],
+   [
+    "00:00 \"Song Ngư\"",
+    "02:08 \"Bạch Dương\""
+   ],
+   [
+    {
+     "planet": "Mộc Tinh",
+     "dates": [
+      "2037-07-26"
+     ],
+     "age": 35.8
+    },
+    {
+     "planet": "Thổ Tinh",
+     "dates": [
+      "2031-06-23"
+     ],
+     "age": 29.7
+    }
+   ]
+  ],
+  "veda": [
+   null,
+   null,
+   [
+    "00:00 {\"sign\":\"Song Ngư\",\"nakshatra\":\"Uttara Bhadrapada\",\"pada\":1}",
+    "03:13 {\"sign\":\"Song Ngư\",\"nakshatra\":\"Uttara Bhadrapada\",\"pada\":2}",
+    "09:50 {\"sign\":\"Song Ngư\",\"nakshatra\":\"Uttara Bhadrapada\",\"pada\":3}",
+    "16:26 {\"sign\":\"Song Ngư\",\"nakshatra\":\"Uttara Bhadrapada\",\"pada\":4}",
+    "23:01 {\"sign\":\"Song Ngư\",\"nakshatra\":\"Revati\",\"pada\":1}"
+   ],
+   null
+  ],
+  "thatChinh": null,
+  "hd": [
+   null,
+   null,
+   null,
+   [
+    "5–15",
+    "19–49"
+   ],
+   [
+    "00:00 \"Generator\"",
+    "20:57 \"Manifesting Generator\""
+   ],
+   [
+    "00:00 \"6/2\"",
+    "19:25 \"6/3\"",
+    "22:28 \"1/3\""
+   ]
+  ],
+  "geneKeys": [
+   null,
+   null,
+   39,
+   38
+  ],
+  "tuVi": [
+   "Hỏa lục cục Dậu: Tuất:Liêm Trinh+Thiên Phủ Hợi:Thái Âm Tý:Tham Lang Sửu:Thiên Đồng+Cự MônLộc Dần:Vũ Khúc+Thiên Tướng Mão:Thái DươngQuyền+Thiên Lương Thìn:Thất Sát Tỵ:Thiên Cơ Ngọ:Tử Vi Mùi: Thân:Phá Quân",
+   "Hỏa lục cục Thân:Phá Quân Dậu: Tuất:Liêm Trinh+Thiên Phủ Hợi:Thái Âm Tý:Tham Lang Sửu:Thiên Đồng+Cự MônLộc Dần:Vũ Khúc+Thiên Tướng Mão:Thái DươngQuyền+Thiên Lương Thìn:Thất Sát Tỵ:Thiên Cơ Ngọ:Tử Vi Mùi:",
+   "Kim tứ cục Mùi: Thân: Dậu:Liêm Trinh+Phá Quân Tuất: Hợi:Thiên Phủ Tý:Thiên Đồng+Thái Âm Sửu:Vũ Khúc+Tham Lang Dần:Thái DươngQuyền+Cự MônLộc Mão:Thiên Tướng Thìn:Thiên Cơ+Thiên Lương Tỵ:Tử Vi+Thất Sát Ngọ:",
+   "Kim tứ cục Ngọ: Mùi: Thân: Dậu:Liêm Trinh+Phá Quân Tuất: Hợi:Thiên Phủ Tý:Thiên Đồng+Thái Âm Sửu:Vũ Khúc+Tham Lang Dần:Thái DươngQuyền+Cự MônLộc Mão:Thiên Tướng Thìn:Thiên Cơ+Thiên Lương Tỵ:Tử Vi+Thất Sát",
+   "Thủy nhị cục Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang Tuất:Cự MônLộc Hợi:Thiên Tướng Tý:Thiên Lương Sửu:Liêm Trinh+Thất Sát Dần: Mão: Thìn:Thiên Đồng",
+   "Thủy nhị cục Thìn:Thiên Đồng Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang Tuất:Cự MônLộc Hợi:Thiên Tướng Tý:Thiên Lương Sửu:Liêm Trinh+Thất Sát Dần: Mão:",
+   "Mộc tam cục Mão: Thìn:Thiên Đồng Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang Tuất:Cự MônLộc Hợi:Thiên Tướng Tý:Thiên Lương Sửu:Liêm Trinh+Thất Sát Dần:",
+   "Mộc tam cục Dần: Mão: Thìn:Thiên Đồng Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang Tuất:Cự MônLộc Hợi:Thiên Tướng Tý:Thiên Lương Sửu:Liêm Trinh+Thất Sát",
+   "Thổ ngũ cục Sửu:Liêm Trinh+Thất Sát Dần: Mão: Thìn:Thiên Đồng Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang Tuất:Cự MônLộc Hợi:Thiên Tướng Tý:Thiên Lương",
+   "Thổ ngũ cục Tý:Thiên Lương Sửu:Liêm Trinh+Thất Sát Dần: Mão: Thìn:Thiên Đồng Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang Tuất:Cự MônLộc Hợi:Thiên Tướng",
+   "Mộc tam cục Hợi:Thiên Tướng Tý:Thiên Lương Sửu:Liêm Trinh+Thất Sát Dần: Mão: Thìn:Thiên Đồng Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang Tuất:Cự MônLộc",
+   "Mộc tam cục Tuất:Cự MônLộc Hợi:Thiên Tướng Tý:Thiên Lương Sửu:Liêm Trinh+Thất Sát Dần: Mão: Thìn:Thiên Đồng Tỵ:Vũ Khúc+Phá Quân Ngọ:Thái DươngQuyền Mùi:Thiên Phủ Thân:Thiên Cơ+Thái Âm Dậu:Tử Vi+Tham Lang"
+  ],
+  "dich": [
+   "Thủy Sơn Kiển 1",
+   "Thủy Địa Tỷ 2",
+   "Thủy Thiên Nhu 3",
+   "Thủy Trạch Tiết 4",
+   "Thủy Hỏa Ký Tế 5",
+   "Thủy Lôi Truân 6",
+   "Thủy Phong Tỉnh 1",
+   "Thuần Khảm 2",
+   "Thủy Sơn Kiển 3",
+   "Thủy Địa Tỷ 4",
+   "Thủy Thiên Nhu 5",
+   "Thủy Trạch Tiết 6"
+  ],
+  "kyMon": [
+   {
+    "term": "Thu Phân",
+    "yin": true,
+    "yuan": "Thượng nguyên",
+    "ju": 7
+   },
+   [
+    "Tây Tử",
+    "Đông Bắc Sinh",
+    "Tây Kinh",
+    "Đông Khai",
+    "Tây Nam Kinh",
+    "Đông Bắc Tử",
+    "Tây Bắc Kinh",
+    "Bắc Kinh",
+    "Tây Kinh",
+    "Nam Kinh",
+    "Đông Nam Kinh",
+    "Tây Kinh"
+   ]
+  ],
+  "maya": [
+   222,
+   12
+  ],
+  "cuuTinh": [
+   8,
+   4,
+   "Cấn"
+  ]
+ }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "menhly-13-he",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "menhly": "tsx scripts/menhly/cli.ts",
+    "test": "tsx scripts/regression/menhly-foundation.test.ts && tsx scripts/regression/menhly-systems.test.ts"
+  },
+  "dependencies": {
+    "docx": "^9.21.0",
+    "lunar-javascript": "^1.7.3",
+    "next": "^16.5.3",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
+    "sweph": "^2.10.4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "tsx": "^4.19.0",
+    "typescript": "^5"
+  }
+}

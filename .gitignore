@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+dist/
+*.tsbuildinfo
+.DS_Store
+node_modules
+# báo cáo có thông tin cá nhân
+bao-cao/
+# kiểm tra đối chiếu bằng ngày sinh người thật
+*.private.test.ts
