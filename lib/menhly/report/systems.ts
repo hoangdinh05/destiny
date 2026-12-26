@@ -3,7 +3,7 @@ import { BRANCHES } from '../core/canchi';
 import * as T from '../data/text';
 import type { MenhlyResult } from '../engine';
 import { FACE_TRAITS } from '../systems/nhantuong';
-import { BRIGHT_NAMES, isDisputed, smallStars, type TuviStar } from '../systems/tuvi';
+import { BRIGHT_NAMES, isDisputed, smallStars, type TuviPalace, type TuviStar } from '../systems/tuvi';
 import { Doc, bar, cap, list, vnDate } from './blocks';
 import { extremes, nakText, numText, palaceText, signText, starsIn } from './evidence';
 
@@ -40,6 +40,12 @@ function part1(d: Doc, r: MenhlyResult) {
 
 const smallNames = (names: string[], lunarYear: number) => names.map(n => (isDisputed(n, lunarYear) ? `${n}*` : n)).join(', ') || '–';
 const DISPUTED_NOTE = 'Dấu * là sao mà các nguồn an khác nhau, nên không dùng để luận.';
+/** Lời đọc một cung; trang web dùng lại khi bấm vào cung trên lá số. */
+export function palaceReading(p: TuviPalace): string {
+  const field = ({ 'Quan Lộc': 'work', 'Tài Bạch': 'money', 'Điền Trạch': 'money', 'Phu Thê': 'love' } as const)[p.name as 'Quan Lộc'] ?? 'self';
+  const minor = T.notableStars(p.name, [...p.minor.map(s => s.name), ...p.others]), hoa = [...p.major, ...p.minor].filter(s => s.hoa).map(s => `${s.name} Hóa ${s.hoa}: ${T.HOA_TEXT[s.hoa!]}`);
+  return `${p.major.length ? '' : 'Cung không có chính tinh nên đọc theo sao cung đối diện. '}${cap(palaceText(p, field))}.${hoa.length ? ` ${hoa.join('; ')}.` : ''}${minor.length ? ` Đáng chú ý: ${minor.join('; ')}.` : ''}`;
+}
 function part2(d: Doc, r: MenhlyResult) {
   const t = r.tuvi.facts, c = t.chart, school = t.school === 'viet' ? 'phái Việt Nam' : 'phái Nghê Hải Hạ';
   const m = c?.palaces[0];
@@ -51,11 +57,7 @@ function part2(d: Doc, r: MenhlyResult) {
     d.sub('Lá số 12 cung').p(`${c.cucName}, vận đi ${c.forward ? 'thuận' : 'nghịch'}. Mệnh chủ ${c.lifeRuler}, Thân chủ ${c.bodyRuler}, Thân cư ${c.bodyIn}.`)
       .table(['Cung', 'Chi', 'Chính tinh', 'Phụ tinh', 'Đại hạn (tuổi mụ)'], c.palaces.map(p => [p.name + (p.isBody ? ' (Thân)' : ''), `${p.stemName} ${p.branchName}`, p.major.map(star).join(', ') || `trống${p.borrowed ? `, mượn ${p.borrowed.join(', ')}` : ''}`, tail(p), `${p.decadeAge.join('–')} (${p.decadeYears.join('–')})`]));
     d.sub('Đọc từng cung');
-    for (const p of c.palaces) {
-      const field = ({ 'Quan Lộc': 'work', 'Tài Bạch': 'money', 'Điền Trạch': 'money', 'Phu Thê': 'love' } as const)[p.name as 'Quan Lộc'] ?? 'self';
-      const minor = T.notableStars(p.name, [...p.minor.map(s => s.name), ...p.others]), hoa = [...p.major, ...p.minor].filter(s => s.hoa).map(s => `${s.name} Hóa ${s.hoa}: ${T.HOA_TEXT[s.hoa!]}`);
-      d.p(`**${p.name}, ${T.PALACE_ABOUT[p.name]}.** ${p.major.length ? '' : 'Cung không có chính tinh nên đọc theo sao cung đối diện. '}${cap(palaceText(p, field))}.${hoa.length ? ` ${hoa.join('; ')}.` : ''}${minor.length ? ` Đáng chú ý: ${minor.join('; ')}.` : ''}`);
-    }
+    for (const p of c.palaces) d.p(`**${p.name}, ${T.PALACE_ABOUT[p.name]}.** ${palaceReading(p)}`);
     d.sub('Cách cục');
     if (c.patterns.length) d.table(['Cách', 'Tính chất', 'Vì sao', 'Ý nghĩa'], c.patterns.map(p => [p.name, p.tone, p.reason, p.meaning])); else d.p('Không rơi vào cách cục lớn nào trong danh sách kiểm tra; lá số đọc theo từng cung.');
     const now = c.palaces[c.currentDecade];

@@ -13,6 +13,7 @@ import { ashtakoota, computeCompat } from '../../lib/menhly/compat';
 import { computeMenhly } from '../../lib/menhly/engine';
 import { buildReport } from '../../lib/menhly/report';
 import { buildCompatReport } from '../../lib/menhly/report/compat';
+import { present } from '../../lib/menhly/present';
 import { toDocx, toHtmlBody, toMarkdown } from '../../lib/menhly/report/render';
 import { Counter, limitAi } from '../../lib/menhly/limit';
 import { handle, parsePerson } from '../../lib/menhly/request';
@@ -77,6 +78,16 @@ async function main() {
   ok('Báo cáo thiếu giờ có nhãn chờ giờ', toMarkdown(buildReport(A)).includes('⏳'));
   const evil = run('nam', '2000-01-31', null, '<img src=x onerror=alert(1)> An');
   ok('HTML thoát ký tự', !/<img|<script/.test(toHtmlBody(buildReport(evil, { 14: '<script>alert(1)</script>' }))));
+
+  /* ── Bản cho trang web ── */
+  for (const [id, r, hasChart] of [['A', A, false], ['B', B, true]] as const) {
+    const v = present(buildReport(r), [r]), html = v.sections.map(s => s.html).join('');
+    eq(`Web ${id} đủ 16 phần, mở đầu bằng Tổng quan`, [v.sections[0].label, ...v.sections.flatMap(s => s.part ?? [])], ['Tổng quan', ...Array.from({ length: 16 }, (_, i) => i + 1)]);
+    ok(`Web ${id} không mục nào rỗng, không còn thanh ký tự`, v.sections.every(s => s.html && s.label) && !/[█░⭐]/.test(html));
+    ok(`Web ${id} thang đồng thuận 3 bậc, thang năm 5 bậc`, html.includes('aria-label="3 trên 3"') && html.includes('aria-label="3 trên 5"'));
+    eq(`Web ${id} có lá số 12 cung khi biết giờ`, v.chart?.palaces.length ?? 0, hasChart ? 12 : 0);
+  }
+  ok('Web thoát ký tự', !/<img|<script/.test(JSON.stringify(present(buildReport(evil, { 14: '<script>alert(1)</script>' }), [evil]).sections)));
 
   /* ── Hợp đôi ── */
   // Cùng nakshatra, cùng cung: mất trọn Nadi, còn lại đủ điểm.

@@ -1,6 +1,7 @@
 'use client';
 import { useId } from 'react';
 import { lunarToSolar } from '@/lib/menhly/core/lunar';
+import { hourLabel } from './Sky';
 
 export interface Person { name: string; gender: string; dob: string; calendar: 'solar' | 'lunar'; leapMonth: boolean; birthTime: string; place: string; face: Record<string, string> }
 export const EMPTY: Person = { name: '', gender: '', dob: '', calendar: 'solar', leapMonth: false, birthTime: '', place: '', face: {} };
@@ -41,12 +42,12 @@ export function PersonFields({ value: v, onChange, places, traits, legend }: { v
       <div className="grid">
         <div className="wide">{input('name', 'Họ và tên khai sinh', { required: true, maxLength: 80 }, 'Viết đủ họ tên, có dấu, vì Thần số tính theo chữ cái.')}</div>
         <fieldset className="field dob"><legend>Ngày sinh</legend>
-          <div className="radio">{([['solar', 'Dương lịch'], ['lunar', 'Âm lịch']] as const).map(([code, label]) => <label key={code}><input type="radio" name={`${id}calendar`} checked={v.calendar === code} onChange={() => set({ calendar: code, dob: '', leapMonth: false })} />{label}</label>)}</div>
+          <div className="seg">{([['solar', 'Dương lịch'], ['lunar', 'Âm lịch']] as const).map(([code, label]) => <label key={code}><input type="radio" name={`${id}calendar`} checked={v.calendar === code} onChange={() => set({ calendar: code, dob: '', leapMonth: false })} />{label}</label>)}</div>
           {v.calendar === 'lunar' ? <LunarDob value={v} set={set} id={id} />
             : <input type="date" aria-label="Ngày sinh dương lịch" required min="1900-01-01" max="2100-12-31" value={v.dob} onChange={e => set({ dob: e.target.value })} autoComplete="off" />}
         </fieldset>
-        <fieldset className="field radio"><legend>Giới tính</legend>{[['nam', 'Nam'], ['nu', 'Nữ']].map(([code, label]) => <label key={code}><input type="radio" name={`${id}gender`} required checked={v.gender === code} onChange={() => set({ gender: code })} />{label}</label>)}</fieldset>
-        {input('birthTime', 'Giờ sinh', { type: 'time' }, 'Để trống nếu không biết.')}
+        <fieldset className="field"><legend>Giới tính</legend><div className="seg">{[['nam', 'Nam'], ['nu', 'Nữ']].map(([code, label]) => <label key={code}><input type="radio" name={`${id}gender`} required checked={v.gender === code} onChange={() => set({ gender: code })} />{label}</label>)}</div></fieldset>
+        {input('birthTime', 'Giờ sinh', { type: 'time' }, hourLabel(v.birthTime) ?? 'Để trống nếu không biết.')}
         {input('place', 'Nơi sinh', { list: `${id}places`, maxLength: 80 }, 'Chọn tỉnh trong danh sách. Trang tính theo giờ Việt Nam.')}
         <datalist id={`${id}places`}>{places.map(p => <option key={p} value={p} />)}</datalist>
       </div>

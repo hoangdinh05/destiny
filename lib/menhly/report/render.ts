@@ -16,20 +16,18 @@ export function toMarkdown(r: Report): string {
 }
 
 const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const inline = (s: string) => escape(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-/** Chỉ phần thân, mọi chữ đều đã thoát ký tự HTML. */
+export const inline = (s: string) => escape(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+/** Một khối thành HTML, mọi chữ đều đã thoát ký tự HTML. `text` cho phép trang web đổi cách vẽ chữ. */
+export function blockHtml(b: Exclude<Block, { t: 'h' }>, text: (s: string) => string = inline): string {
+  if (b.t === 'p') return `<p>${text(b.text)}</p>`;
+  if (b.t === 'ul') return `<ul>${b.items.map(i => `<li>${text(i)}</li>`).join('')}</ul>`;
+  if (b.t === 'note') return `<div class="note note-${b.tone}">${b.tone === 'simple' ? '<b>Nói đơn giản.</b> ' : ''}${text(b.text)}</div>`;
+  return `<div class="tbl" tabindex="0"><table><thead><tr>${b.head.map(h => `<th scope="col">${text(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(row => `<tr>${row.map(c => `<td>${text(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
 export function toHtmlBody(r: Report): string {
   let n = 0;
-  return r.blocks.map(b => {
-    if (b.t === 'h') return b.level === 1 ? `<h2 id="muc-${++n}">${inline(b.text)}</h2>` : `<h${b.level + 1}>${inline(b.text)}</h${b.level + 1}>`;
-    if (b.t === 'p') return `<p>${inline(b.text)}</p>`;
-    if (b.t === 'ul') return `<ul>${b.items.map(i => `<li>${inline(i)}</li>`).join('')}</ul>`;
-    if (b.t === 'note') return `<div class="note note-${b.tone}">${b.tone === 'simple' ? '<b>Nói đơn giản.</b> ' : ''}${inline(b.text)}</div>`;
-    return `<div class="tbl"><table><thead><tr>${b.head.map(h => `<th scope="col">${inline(h)}</th>`).join('')}</tr></thead><tbody>${b.rows.map(row => `<tr>${row.map(c => `<td>${inline(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-  }).join('\n');
+  return r.blocks.map(b => (b.t !== 'h' ? blockHtml(b) : b.level === 1 ? `<h2 id="muc-${++n}">${inline(b.text)}</h2>` : `<h${b.level + 1}>${inline(b.text)}</h${b.level + 1}>`)).join('\n');
 }
-
-/** Trang HTML đứng riêng, mở được bằng trình duyệt mà không cần máy chủ. */
 export const toHtmlPage = (r: Report): string => `<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${escape(`${r.title} - ${r.subtitle}`)}</title><style>
 body{font:17px/1.65 system-ui,sans-serif;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#1b2430}h1,h2,h3,h4{line-height:1.25;color:#1f4e79}h2{margin-top:3rem;border-top:2px solid #1f4e79;padding-top:1rem}
 .tbl{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.92em}th,td{border:1px solid #ccd3da;padding:.4em .6em;text-align:left;vertical-align:top}th{background:#eef3f8}.note{border-left:4px solid #1f4e79;background:#f3f6f9;padding:.7em 1em;margin:1em 0}
