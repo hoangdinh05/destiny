@@ -23,9 +23,10 @@ fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
 .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); gap: 1rem 1.25rem; align-items: start; }
 .wide { grid-column: 1 / -1; max-width: 34rem; }
 .field { display: grid; gap: .3rem; align-content: start; }
-.field > label, .radio legend { font-weight: 600; font-size: .95rem; padding: 0; }
+.field > label, .field > legend { font-weight: 600; font-size: .95rem; padding: 0; }
 small { color: var(--soft); font-size: .85rem; line-height: 1.4; }
 input:not([type=radio], [type=checkbox]), select, textarea { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--soft); border-radius: 3px; padding: .55rem .7rem; width: 100%; min-height: 2.9rem; }
+.dob legend { margin-bottom: .3rem; } .ymd { display: grid; grid-template-columns: 1fr 1.15fr 1fr; gap: .4rem; } .ymd > * { padding-inline: .5rem !important; }
 .radio { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; } .radio legend { margin-bottom: .3rem; }
 .radio label, .check { display: inline-flex; gap: .5rem; align-items: center; min-height: 2.75rem; }
 input[type=radio], input[type=checkbox] { width: 1.15rem; height: 1.15rem; accent-color: var(--green); }

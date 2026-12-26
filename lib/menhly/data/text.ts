@@ -64,6 +64,35 @@ export const MINOR_STARS: Record<string, string> = {
   'Hoa Cái': 'nghệ thuật, tâm linh', 'Tả Phù': 'người giúp', 'Hữu Bật': 'người giúp', 'Thiên Hình': 'kỷ luật, pháp lý, y tế', 'Thiên Riêu': 'cảm xúc, thu hút', 'Văn Xương': 'học hành, giấy tờ', 'Văn Khúc': 'nghệ thuật, lời nói',
   'Hỏa Tinh': 'bùng nhanh, nóng', 'Linh Tinh': 'nóng ngầm, dai', 'Địa Không': 'trống, ý tưởng lạ', 'Địa Kiếp': 'hao hụt, làm lại', Tuần: 'chậm, giảm cả tốt lẫn xấu', Triệt: 'cắt ngang lúc trẻ, nhẹ dần sau 30',
 };
+/** Nghĩa ngắn của sao nhỏ, chỉ gồm những sao có thể được nhắc khi luận cung. */
+const SMALL_STARS: Record<string, string> = {
+  'Thiên Đức': 'được nâng đỡ, dễ hóa giải', 'Nguyệt Đức': 'hiền hòa, được thương', 'Phúc Đức (sao)': 'lòng tốt được đáp lại', 'Long Đức': 'gặp khó có lối ra', 'Thiên Quan': 'được người trên giúp', 'Thiên Phúc': 'phúc lành, được che chở',
+  'Đại Hao': 'chi lớn, hao tán', 'Tiểu Hao': 'chi vặt nhiều', 'Thai Phụ': 'danh hiệu, bằng cấp', 'Phong Cáo': 'được ghi nhận', 'Tướng Quân': 'thích chỉ huy', 'Phục Binh': 'chuyện sau lưng, nên rõ ràng', 'Quan Phù': 'dễ tranh cãi, nên có giấy tờ',
+  'Bệnh Phù': 'dễ mệt vặt, cần nghỉ đều', 'Giải Thần': 'giảm nhẹ điều xấu', 'Thiên Y': 'hợp chăm sóc, thuốc men', 'Bạch Hổ': 'gắng sức, giữ an toàn', 'Hỷ Thần': 'chuyện vui',
+};
+/** Cặp sao đi cùng cung thì đọc chung một ý. */
+const STAR_PAIRS: [string, string, string][] = [
+  ['Tả Phù', 'Hữu Bật', 'nhiều người giúp, hợp làm cùng đội'], ['Văn Xương', 'Văn Khúc', 'vừa giỏi chữ nghĩa vừa khéo diễn đạt'], ['Thiên Khôi', 'Thiên Việt', 'quý nhân cả công khai lẫn âm thầm'], ['Địa Không', 'Địa Kiếp', 'được mất nhanh, cần quỹ dự phòng'],
+  ['Hỏa Tinh', 'Linh Tinh', 'nóng vội, dễ bùng'], ['Lộc Tồn', 'Thiên Mã', 'càng đi càng có lộc'], ['Đào Hoa', 'Hồng Loan', 'duyên mạnh, dễ được để ý'], ['Thiên Khốc', 'Thiên Hư', 'hay buồn, nghĩ nhiều'], ['Long Trì', 'Phượng Các', 'có gu, trọng vẻ đẹp và danh dự'], ['Tam Thai', 'Bát Tọa', 'có chỗ đứng, được nể'],
+];
+const STRONG = ['Lộc Tồn', 'Kình Dương', 'Đà La', 'Hỏa Tinh', 'Linh Tinh', 'Địa Không', 'Địa Kiếp', 'Thiên Khôi', 'Thiên Việt', 'Tả Phù', 'Hữu Bật', 'Văn Xương', 'Văn Khúc', 'Tuần', 'Triệt'];
+/** Sao nói đúng chuyện của từng cung nên được ưu tiên ở cung đó. */
+const PALACE_STARS: Record<string, string[]> = {
+  'Mệnh': ['Hoa Cái', 'Thiên Hình', 'Đào Hoa', 'Hồng Loan', 'Cô Thần'], 'Phụ Mẫu': ['Thiên Khôi', 'Thiên Việt', 'Thiên Đức', 'Nguyệt Đức'], 'Phúc Đức': ['Phúc Đức (sao)', 'Thiên Phúc', 'Thiên Đức', 'Nguyệt Đức', 'Cô Thần', 'Quả Tú'],
+  'Điền Trạch': ['Lộc Tồn', 'Long Đức', 'Đại Hao', 'Tiểu Hao', 'Địa Không', 'Địa Kiếp'], 'Quan Lộc': ['Thiên Khôi', 'Thiên Việt', 'Thiên Quan', 'Thai Phụ', 'Phong Cáo', 'Tướng Quân', 'Thiên Hình', 'Thiên Mã'],
+  'Nô Bộc': ['Tả Phù', 'Hữu Bật', 'Phục Binh', 'Quan Phù'], 'Thiên Di': ['Thiên Mã', 'Thiên Khôi', 'Thiên Việt', 'Bạch Hổ'], 'Tật Ách': ['Bệnh Phù', 'Thiên Hình', 'Giải Thần', 'Thiên Y', 'Bạch Hổ'],
+  'Tài Bạch': ['Lộc Tồn', 'Đại Hao', 'Tiểu Hao', 'Địa Không', 'Địa Kiếp', 'Thiên Mã'], 'Tử Tức': ['Thiên Hỷ', 'Hỷ Thần', 'Hồng Loan', 'Cô Thần', 'Quả Tú'],
+  'Phu Thê': ['Đào Hoa', 'Hồng Loan', 'Thiên Hỷ', 'Thiên Riêu', 'Cô Thần', 'Quả Tú', 'Thiên Hình'], 'Huynh Đệ': ['Tả Phù', 'Hữu Bật', 'Cô Thần', 'Thiên Đức'],
+};
+/** Tối đa `max` sao phụ đáng nói của một cung: cặp sao trước, rồi sao hợp chủ đề cung, rồi sao mạnh. */
+export function notableStars(palace: string, names: string[], max = 3): string[] {
+  const own = PALACE_STARS[palace] ?? [], weight = (n: string) => (STRONG.includes(n) ? 2 : 0) + (own.includes(n) ? 3 : 0);
+  const pairs = STAR_PAIRS.filter(([a, b]) => names.includes(a) && names.includes(b)), paired = pairs.flatMap(([a, b]) => [a, b]);
+  return [
+    ...pairs.map(([a, b, text]) => ({ text: `${a} cùng ${b} (${text})`, w: 3 + Math.max(weight(a), weight(b)) })),
+    ...names.filter(n => !paired.includes(n) && weight(n) > 0).map(n => ({ text: `${n} (${MINOR_STARS[n] ?? SMALL_STARS[n]})`, w: weight(n) })),
+  ].sort((a, b) => b.w - a.w).slice(0, max).map(x => x.text);
+}
 export const HOA_TEXT = { Lộc: 'cơ hội, tiền, thuận lợi', Quyền: 'quyền quyết định, năng lực', Khoa: 'danh tiếng, học vấn, quý nhân', Kỵ: 'vướng mắc, điều hay bận tâm' } as const;
 
 export const SIGN_TEXT = [

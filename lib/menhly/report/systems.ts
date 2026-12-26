@@ -3,7 +3,7 @@ import { BRANCHES } from '../core/canchi';
 import * as T from '../data/text';
 import type { MenhlyResult } from '../engine';
 import { FACE_TRAITS } from '../systems/nhantuong';
-import { BRIGHT_NAMES, type TuviStar } from '../systems/tuvi';
+import { BRIGHT_NAMES, isDisputed, smallStars, type TuviStar } from '../systems/tuvi';
 import { Doc, bar, cap, list, vnDate } from './blocks';
 import { extremes, nakText, numText, palaceText, signText, starsIn } from './evidence';
 
@@ -38,6 +38,8 @@ function part1(d: Doc, r: MenhlyResult) {
   d.summary(`${cap(dm.image)}, thân ${b.strength.label}, ${x.most[0]} mạnh và ${x.least[0]} yếu. Cần thêm ${u.useful}, được ${u.favorable} hỗ trợ. ${!k ? `Trong 12 giờ, dụng thần ${new Set(r.battu.scenarios.map(s => s.patch.usefulGod.useful)).size === 1 ? 'không đổi nên kết luận này khá chắc' : 'có thể đổi nên đây là kết luận tạm'}.` : ''}`);
 }
 
+const smallNames = (names: string[], lunarYear: number) => names.map(n => (isDisputed(n, lunarYear) ? `${n}*` : n)).join(', ') || '–';
+const DISPUTED_NOTE = 'Dấu * là sao mà các nguồn an khác nhau, nên không dùng để luận.';
 function part2(d: Doc, r: MenhlyResult) {
   const t = r.tuvi.facts, c = t.chart, school = t.school === 'viet' ? 'phái Việt Nam' : 'phái Nghê Hải Hạ';
   const m = c?.palaces[0];
@@ -51,18 +53,22 @@ function part2(d: Doc, r: MenhlyResult) {
     d.sub('Đọc từng cung');
     for (const p of c.palaces) {
       const field = ({ 'Quan Lộc': 'work', 'Tài Bạch': 'money', 'Điền Trạch': 'money', 'Phu Thê': 'love' } as const)[p.name as 'Quan Lộc'] ?? 'self';
-      const minor = p.minor.filter(s => T.MINOR_STARS[s.name]).map(s => `${s.name} (${T.MINOR_STARS[s.name]})`), hoa = [...p.major, ...p.minor].filter(s => s.hoa).map(s => `${s.name} Hóa ${s.hoa}: ${T.HOA_TEXT[s.hoa!]}`);
-      d.p(`**${p.name}, ${T.PALACE_ABOUT[p.name]}.** ${p.major.length ? '' : 'Cung không có chính tinh nên đọc theo sao cung đối diện. '}${cap(palaceText(p, field))}.${hoa.length ? ` ${hoa.join('; ')}.` : ''}${minor.length ? ` Đi kèm: ${minor.join(', ')}.` : ''}`);
+      const minor = T.notableStars(p.name, [...p.minor.map(s => s.name), ...p.others]), hoa = [...p.major, ...p.minor].filter(s => s.hoa).map(s => `${s.name} Hóa ${s.hoa}: ${T.HOA_TEXT[s.hoa!]}`);
+      d.p(`**${p.name}, ${T.PALACE_ABOUT[p.name]}.** ${p.major.length ? '' : 'Cung không có chính tinh nên đọc theo sao cung đối diện. '}${cap(palaceText(p, field))}.${hoa.length ? ` ${hoa.join('; ')}.` : ''}${minor.length ? ` Đáng chú ý: ${minor.join('; ')}.` : ''}`);
     }
     d.sub('Cách cục');
     if (c.patterns.length) d.table(['Cách', 'Tính chất', 'Vì sao', 'Ý nghĩa'], c.patterns.map(p => [p.name, p.tone, p.reason, p.meaning])); else d.p('Không rơi vào cách cục lớn nào trong danh sách kiểm tra; lá số đọc theo từng cung.');
     const now = c.palaces[c.currentDecade];
     if (now) d.sub('Đại hạn đang đi').p(`Mười năm ${now.decadeYears.join('–')} (tuổi mụ ${now.decadeAge.join('–')}) đi qua cung **${now.name}**: trọng tâm là ${T.PALACE_ABOUT[now.name]}. ${cap(palaceText(now, 'self'))}.`);
     d.sub('Lưu niên mười năm tới').table(['Năm', 'Tuổi mụ', 'Tiểu hạn qua cung', 'Hóa Lộc', 'Hóa Kỵ', 'Mức'], t.years.slice(0, 10).map((y, i) => { const at = (h: string) => { const s = Object.entries(y.hoa).find(([, q]) => q === h)![0]; return `${s} (${c.palaces.find(p => [...p.major, ...p.minor].some(z => z.name === s))?.name ?? ''})`; }; return [`${y.year} ${y.name}`, `${y.age}`, c.palaces.find(p => p.branch === y.smallLimit)!.name, at('Lộc'), at('Kỵ'), `${r.tuvi.timeline[i].score}/5`]; }));
+    d.sub('Bảng tra các sao còn lại').p('Bảng này để đối chiếu với lá số khác. Các sao nhỏ ở đây không tính vào điểm; sao nào ảnh hưởng rõ đã được nhắc ở phần đọc từng cung.')
+      .table(['Cung', 'Vòng Tràng Sinh', 'Sao nhỏ'], c.palaces.map(p => [p.name, p.lifeStage, smallNames(p.others, t.lunar.year)])).p(DISPUTED_NOTE);
     d.summary(`Mệnh ${m.branchName}, ${c.cucName}, sao chính ${starsIn(m).join(', ') || 'mượn cung đối'}; Thân cư ${c.bodyIn}. Hóa Lộc ở ${Object.entries(t.yearHoa).find(([, h]) => h === 'Lộc')![0]}, Hóa Kỵ ở ${Object.entries(t.yearHoa).find(([, h]) => h === 'Kỵ')![0]}.`);
     return;
   }
   d.sub(`Các sao đã biết chắc vị trí ${OK}`).table(['Sao', 'Chi', 'Ý nghĩa'], Object.entries(t.fixedStars).map(([s, br]) => [s, BRANCHES[br], T.MINOR_STARS[s] ?? ''])).p(`Tuần ở ${t.tuan.map(x => BRANCHES[x]).join(', ')}; Triệt ở ${t.triet.map(x => BRANCHES[x]).join(', ')}. Các sao này nằm ở chi nào đã rõ, nhưng thuộc cung nào thì phải chờ giờ sinh.`);
+  const small = Object.entries(smallStars(t.lunar, r.input.gender, t.school));
+  d.sub(`Các sao nhỏ đã biết chắc vị trí ${OK}`).table(['Chi', 'Sao nhỏ'], BRANCHES.map((b, i) => [b, smallNames(small.filter(([, at]) => at === i).map(([n]) => n), t.lunar.year)])).p(DISPUTED_NOTE);
   d.sub(`Mười hai lá số có thể có ${WAIT}`).table(['Giờ sinh', 'Mệnh', 'Cục', 'Sao chính ở Mệnh', 'Thân cư', 'Cách cục', 'Đại hạn đang đi'], r.tuvi.scenarios.map(s => { const q = s.patch, a = q.palaces[0]; return [`${BRANCHES[s.branch]} (${s.hourRange})`, a.branchName, q.cucName, a.major.map(star).join(', ') || `trống, mượn ${(a.borrowed ?? []).join(', ')}`, q.bodyIn, q.patterns.map(p => p.name).join(', ') || '–', q.palaces[q.currentDecade]?.name ?? '–']; }));
   d.sub('Tự đối chiếu: bạn giống mô tả nào nhất?').table(['Giờ sinh', 'Tính cách theo Mệnh', 'Công việc theo Quan Lộc', 'Tình cảm theo Phu Thê'], r.tuvi.scenarios.map(s => { const p = s.patch.palaces; return [BRANCHES[s.branch], palaceText(p[0], 'self'), palaceText(p[4], 'work'), palaceText(p[10], 'love')]; }));
   d.sub(`Tứ Hóa lưu niên ${OK}`).table(['Năm', 'Hóa Lộc', 'Hóa Quyền', 'Hóa Khoa', 'Hóa Kỵ'], t.years.slice(0, 10).map(y => [`${y.year} ${y.name}`, ...(['Lộc', 'Quyền', 'Khoa', 'Kỵ'] as const).map(h => Object.entries(y.hoa).find(([, q]) => q === h)![0])]));

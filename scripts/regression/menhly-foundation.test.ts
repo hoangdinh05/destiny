@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import * as LunarLib from 'lunar-javascript';
 import { computeMenhly } from '../../lib/menhly/engine';
 import { parseInput } from '../../lib/menhly/core/input';
-import { dayPillar, fromJdn, jdn, solarToLunar, yearMonthPillars } from '../../lib/menhly/core/calendar';
+import { dayPillar, fromJdn, jdn, lunarToSolar, solarToLunar, yearMonthPillars } from '../../lib/menhly/core/calendar';
 import { branchRelations } from '../../lib/menhly/systems/battu';
 import { reduce } from '../../lib/menhly/systems/thanso';
 import { dreamspellKin, traditionalKin } from '../../lib/menhly/systems/maya';
@@ -31,6 +31,14 @@ for (let j = jdn({ year: 1920, month: 1, day: 1 }); j < jdn({ year: 2099, month:
 // Thuật toán rút gọn lệch vài tháng có điểm sóc sát nửa đêm; đo được dưới 0,3% số ngày.
 assert.ok(lunarBad < 65, `❌ âm lịch múi +8 lệch thư viện ${lunarBad} ngày`); passed++;
 eq('Tết Việt Nam 1985, 2007 khác Trung Quốc', [solarToLunar({ year: 1985, month: 1, day: 21 }), solarToLunar({ year: 2007, month: 2, day: 17 })].map(l => [l.day, l.month]), [[1, 1], [1, 1]]);
+let back = 0;
+for (let j = jdn({ year: 1900, month: 2, day: 1 }); j < jdn({ year: 2100, month: 12, day: 31 }); j += 5) { const s = lunarToSolar(solarToLunar(fromJdn(j))); if (!s || jdn(s) !== j) back++; }
+eq('Đổi dương sang âm rồi đổi lại ra đúng ngày cũ', back, 0);
+const born = (dob: string, leapMonth = false) => { const i = parseInput({ name: 'A', gender: 'nam', dob, calendar: 'lunar', leapMonth }); return [i.year, i.month, i.day]; };
+eq('Tết 1985, 2007 nhập theo âm lịch', [born('1985-01-01'), born('2007-01-01')], [[1985, 1, 21], [2007, 2, 17]]);
+eq('Tháng 2 nhuận 2023', [born('2023-02-01'), born('2023-02-01', true)], [[2023, 2, 20], [2023, 3, 22]]);
+eq('Nhập âm hay dương ra cùng lá số', computeMenhly({ name: 'A', gender: 'nam', dob: '1990-10-19', calendar: 'lunar', birthTime: '09:30', asOf: '2026-12-26' }), computeMenhly({ name: 'A', gender: 'nam', dob: '1990-12-05', birthTime: '09:30', asOf: '2026-12-26' }));
+assert.throws(() => born('2024-02-01', true), /không có tháng 2 nhuận/); assert.throws(() => born('2025-02-30'), /chỉ có 29 ngày/); assert.throws(() => born('2000-13-01')); passed += 3;
 const HAN = ['甲乙丙丁戊己庚辛壬癸', '子丑寅卯辰巳午未申酉戌亥'];
 let pillarBad = 0;
 for (let i = 0; i < 4000; i++) {

@@ -1,7 +1,7 @@
 /** Chuẩn hóa và kiểm tra dữ liệu người dùng nhập. */
 import { pillarDayOffset, solarTime } from './solar-time';
 import { BRANCHES } from './canchi';
-import { formatLocal, fromJdn, hourBranch, jdn, isValidDate, surroundingTerms, toUt, type Ymd } from './calendar';
+import { formatLocal, fromJdn, hourBranch, jdn, isValidDate, lunarToSolar, surroundingTerms, toUt, type Ymd } from './calendar';
 import { InputError, type BirthInput, type Gender, type Place, type RawInput } from './types';
 
 /** Tọa độ trung tâm (làm tròn 2 chữ số thập phân), đủ cho cung Mọc và giờ mặt trời thật. */
@@ -39,6 +39,19 @@ function parseDate(text: string, label: string): Ymd {
   if (!d || !isValidDate(d)) throw new InputError(`${label} không hợp lệ: "${text}" (cần dạng YYYY-MM-DD)`);
   return d;
 }
+/** Ngày sinh âm lịch → dương lịch. Ngày âm hiểu theo tờ lịch, tức đổi ngày lúc 0 giờ. */
+function parseLunar(text: string, leap: boolean, warnings: string[]): Ymd {
+  const m = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(text.trim());
+  if (!m) throw new InputError(`Ngày sinh âm lịch không hợp lệ: "${text}" (cần dạng YYYY-MM-DD)`);
+  const l = { year: +m[1], month: +m[2], day: +m[3], leap }, d = lunarToSolar(l);
+  if (!d) {
+    if (leap && !lunarToSolar({ ...l, day: 1 })) throw new InputError(`Năm âm lịch ${l.year} không có tháng ${l.month} nhuận`);
+    throw new InputError(`Không có ngày ${l.day} tháng ${l.month}${leap ? ' nhuận' : ''} năm ${l.year} âm lịch${l.day === 30 ? ' (tháng này chỉ có 29 ngày)' : ''}`);
+  }
+  const old = d.year < 1976 ? lunarToSolar(l, 8) : d;
+  if (!old || jdn(old) !== jdn(d)) warnings.push(`Lịch in trước 1976 có nơi tính theo múi giờ +8, nên ngày âm này có thể ứng với ngày dương khác. Đang dùng ${d.day}/${d.month}/${d.year}; nếu biết ngày dương trên giấy khai sinh, hãy nhập ngày đó.`);
+  return d;
+}
 function parseGender(text: string): Gender {
   const k = key(text ?? '');
   if (['m', 'nam', 'male'].includes(k)) return 'M';
@@ -49,7 +62,9 @@ function parseGender(text: string): Gender {
 export function parseInput(raw: RawInput, now = new Date()): BirthInput {
   const name = (raw.name ?? '').normalize('NFC').trim().replace(/\s+/g, ' ');
   if (!/[a-z]/i.test(stripDiacritics(name))) throw new InputError('Thiếu họ tên');
-  const dob = parseDate(raw.dob, 'Ngày sinh');
+  if (raw.calendar !== undefined && raw.calendar !== 'solar' && raw.calendar !== 'lunar') throw new InputError(`Loại lịch không hợp lệ: ${raw.calendar} (chọn solar hoặc lunar)`);
+  const warnings: string[] = [];
+  const dob = raw.calendar === 'lunar' ? parseLunar(raw.dob, raw.leapMonth === true, warnings) : parseDate(raw.dob, 'Ngày sinh');
   if (dob.year < 1900 || dob.year > 2100) throw new InputError('Chỉ hỗ trợ năm sinh từ 1900 đến 2100');
 
   let time: BirthInput['time'] = null;
@@ -61,18 +76,17 @@ export function parseInput(raw: RawInput, now = new Date()): BirthInput {
   const tz = raw.tz ?? 7;
   if (!Number.isFinite(tz) || tz < -12 || tz > 14) throw new InputError(`Múi giờ không hợp lệ: ${raw.tz}`);
 
-  const warnings: string[] = [];
   let place: Place | null = null;
   if (typeof raw.place === 'string' && raw.place.trim()) {
     place = findPlace(raw.place);
-    if (!place) warnings.push(`Chưa có tọa độ của "${raw.place}": hãy nhập vĩ độ, kinh độ nếu cần tính cung Mọc.`);
+    if (!place) warnings.push(`Nơi sinh "${raw.place}" không có trong danh sách nên chưa tính được cung Mọc và 12 nhà. Hãy chọn tỉnh, thành trong danh sách.`);
   } else if (raw.place && typeof raw.place === 'object') {
     const { lat, lon } = raw.place;
     if (!(Math.abs(lat) <= 90 && Math.abs(lon) <= 180)) throw new InputError('Tọa độ nơi sinh không hợp lệ');
     place = raw.place;
   }
   if (dob.year < 1976 && raw.tz === undefined) {
-    warnings.push('Trước 1976 múi giờ ở Việt Nam đổi nhiều lần; đang tính theo +07:00, hãy nhập múi giờ nếu biết chắc.');
+    warnings.push('Trước 1976 múi giờ ở Việt Nam đổi nhiều lần; đang tính theo +07:00 nên giờ sinh có thể lệch so với giờ bây giờ.');
   }
 
   const asOf = raw.asOf ? parseDate(raw.asOf, 'Ngày xem')

@@ -23,7 +23,7 @@ export function parsePerson(value: unknown): RawInput {
   if ((lat === undefined) !== (lon === undefined)) throw new InputError('Vĩ độ và kinh độ phải nhập cùng nhau');
   const place: string | Place | null = lat !== undefined && lon !== undefined ? { name: name || 'Tọa độ nhập tay', lat, lon } : name || null;
   const face = v.face ? Object.fromEntries(Object.entries(asObject(v.face)).filter(([, x]) => typeof x === 'string' && x)) as Record<string, string> : null;
-  return { name: str(v.name, 80), gender: str(v.gender, 5), dob: str(v.dob, 10), birthTime: str(v.birthTime, 5) || null, place, tz: num(v.tz, 'Múi giờ'), asOf: str(v.asOf, 10) || undefined, trueSolarTime: v.trueSolarTime === true, tuviSchool: (str(v.tuviSchool, 5) || undefined) as RawInput['tuviSchool'], face };
+  return { name: str(v.name, 80), gender: str(v.gender, 5), dob: str(v.dob, 10), calendar: (str(v.calendar, 5) || undefined) as RawInput['calendar'], leapMonth: v.leapMonth === true, birthTime: str(v.birthTime, 5) || null, place, tz: num(v.tz, 'Múi giờ'), asOf: str(v.asOf, 10) || undefined, trueSolarTime: v.trueSolarTime === true, tuviSchool: (str(v.tuviSchool, 5) || undefined) as RawInput['tuviSchool'], face };
 }
 export function parseAi(value: unknown): AiSections {
   if (!value) return {};

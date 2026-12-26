@@ -19,6 +19,7 @@ Mở http://localhost:3000. Tạo báo cáo từ dòng lệnh:
 
 ```
 npm run menhly -- --name "Nguyễn Văn A" --gender nam --dob 2000-01-31 --time 07:30 --place "Hà Nội"
+# ngày sinh âm lịch: thêm --lunar (và --leap nếu sinh tháng nhuận)
 npm run menhly -- --help
 ```
 

@@ -9,6 +9,7 @@ Mỗi hệ trả `{ system, facts, confidence, hourDependent, scenarios, themes,
 | Tiết khí | So sánh theo thời điểm tuyệt đối, đổi từ giờ Bắc Kinh | Dùng thẳng giờ Việt Nam sẽ lệch 1 tiếng |
 | Trụ năm | Đổi tại Lập Xuân, chính xác tới phút | |
 | Âm lịch | Múi giờ +7, thuật toán Hồ Ngọc Đức | Lịch Trung Quốc lệch ở một số năm (1985, 2007) |
+| Nhập ngày sinh âm lịch | Đổi ngay sang dương lịch rồi mới tính; ngày âm hiểu theo tờ lịch, đổi ngày lúc 0 giờ | Sinh trước 1976 mà lịch múi +8 cho ngày khác thì có cảnh báo |
 | Trụ giờ | Giờ đồng hồ; `trueSolarTime` để dùng giờ mặt trời thật | Khớp báo cáo mẫu; sát ranh giới thì có cảnh báo |
 | 23:00–24:00 | Tính sang ngày hôm sau | Quy ước phổ biến của Tử Vi |
 | Tỷ lệ ngũ hành | Can 1; tàng can 0,6/0,3/0,1, hoặc 0,7/0,3, hoặc 1 | Tái tạo đúng báo cáo có giờ sinh |
@@ -21,7 +22,8 @@ Mỗi hệ trả `{ system, facts, confidence, hourDependent, scenarios, themes,
 | Chiêm tinh Tây | Hoàng đạo nhiệt đới, nhà Placidus, nút thật | Khớp báo cáo mẫu |
 | Vệ Đà | Lahiri, nhà theo cung nguyên | |
 | Human Design | Mặt Trời thiết kế ở trước đúng 88° | Khớp kênh và profile của năm ca mẫu |
-| Tử Vi | `viet` hoặc `nghe`, chọn khi nhập | `nghe` trùng bộ tính cũ ở 247 lá số đã so |
+| Tử Vi | `viet` hoặc `nghe`, chọn ở dòng lệnh hoặc API; trang web dùng `viet` | `nghe` trùng bộ tính cũ ở 247 lá số đã so |
+| Sao nhỏ của Tử Vi | Đối chiếu `doanguyen/lasotuvi` và `SylarLong/iztro`; không cộng vào điểm | Hai nguồn an khác nhau: Phá Toái, Thiên Giải, Thiên Quý, Thiên Trù tuổi Quý. Khi đó theo nguồn của phái đang chọn, đánh dấu * và không luận |
 | Hà Lạc, hậu thiên | Đảo hào chủ rồi đổi chỗ hai quẻ | Khác một báo cáo mẫu; xem mục dưới |
 | Kỳ Môn | Bàn giờ, định cục theo phù đầu | Khớp bàn của báo cáo mẫu |
 | Tổng hợp chéo | Mỗi hệ bỏ phiếu cho 10 chủ đề; đếm số hệ đồng ý | Tự đặt |

@@ -5,6 +5,9 @@
  *   Hỏa Linh đi thuận nghịch theo âm dương nam nữ, có Tuần Triệt chiếm hai cung, Mệnh chủ theo năm sinh.
  * - `nghe`: lối Nghê Hải Hạ, khớp engine cũ của repo (iztro): Hỏa Linh đều đi thuận, Mệnh chủ theo cung Mệnh, chỉ dùng Tứ Hóa năm sinh.
  *
+ * Sao phụ ít ảnh hưởng nằm riêng ở `others`: chỉ để tra và làm rõ lời luận, không cộng vào điểm. Cách an đối chiếu hai nguồn mã mở
+ * (doanguyen/lasotuvi và SylarLong/iztro); chỗ hai nguồn khác nhau thì theo nguồn của phái đang chọn, xem `DISPUTED`.
+ *
  * Cả hai dùng âm lịch Việt Nam. Tháng nhuận: nửa đầu tính tháng trước, từ ngày 16 tính sang tháng sau.
  */
 import { BRANCHES, HOUR_RANGES, STEMS, mod, pillar, pillarIndex, yearPillar } from '../core/canchi';
@@ -53,6 +56,8 @@ export interface TuviStar { name: string; bright: string | null; hoa: Hoa | null
 export interface TuviPalace {
   name: PalaceName; branch: number; branchName: string; stemName: string; isBody: boolean;
   major: TuviStar[]; minor: TuviStar[];
+  /** Các sao nhỏ còn lại, không tính vào điểm */
+  others: string[];
   /** Cung không có chính tinh thì xem chính tinh cung đối diện */
   borrowed: string[] | null;
   lifeStage: string; decadeAge: [number, number]; decadeYears: [number, number];
@@ -91,6 +96,28 @@ export function fixedStars(l: LunarDate, school: TuviSchool): Record<string, num
   };
   return out;
 }
+const THAI_TUE = ['Thái Tuế', 'Thiếu Dương', 'Tang Môn', 'Thiếu Âm', 'Quan Phù', 'Tử Phù', 'Tuế Phá', 'Long Đức', 'Bạch Hổ', 'Phúc Đức (sao)', 'Điếu Khách', 'Trực Phù'];
+const BAC_SI = ['Bác Sĩ', 'Lực Sĩ', 'Thanh Long', 'Tiểu Hao', 'Tướng Quân', 'Tấu Thư', 'Phi Liêm', 'Hỷ Thần', 'Bệnh Phù', 'Đại Hao', 'Phục Binh', 'Quan Phủ'];
+/** Sao mà hai nguồn đối chiếu an khác nhau. Thiên Trù chỉ khác ở tuổi Quý. */
+export const DISPUTED = ['Phá Toái', 'Thiên Giải', 'Thiên Quý', 'Thiên Trù'];
+export const isDisputed = (name: string, lunarYear: number): boolean => DISPUTED.includes(name) && (name !== 'Thiên Trù' || yearPillar(lunarYear).stem === 9);
+
+/** Sao nhỏ an theo năm, tháng, ngày và giới tính: biết chắc dù thiếu giờ sinh. */
+export function smallStars(l: LunarDate, gender: BirthInput['gender'], school: TuviSchool): Record<string, number> {
+  const { stem: s, branch: y } = yearPillar(l.year), m = effectiveMonth(l) - 1, d = l.day - 1, viet = school === 'viet';
+  const f = fixedStars(l, school), loc = f['Lộc Tồn'], dir = (s % 2 === 0) === (gender === 'M') ? 1 : -1;
+  const raw: Record<string, number> = {
+    ...Object.fromEntries(THAI_TUE.map((n, i) => [n, y + i])), ...Object.fromEntries(BAC_SI.map((n, i) => [n, loc + dir * i])),
+    'Thiên Không': y + 1, 'Nguyệt Đức': y + 5, 'Thiên Đức': y + 9, 'Giải Thần': f['Phượng Các'], 'Thiên Y': f['Thiên Riêu'], 'Kiếp Sát': f['Thiên Mã'] + 3,
+    'Thiên Quan': [7, 4, 5, 2, 3, 9, 11, 9, 10, 6][s], 'Thiên Phúc': [9, 8, 0, 11, 3, 2, 6, 5, 6, 5][s],
+    'Thiên Trù': [5, 6, 0, 5, 6, 8, 2, 6, 9, viet ? 10 : 11][s], 'Phá Toái': (viet ? [9, 1, 5] : [5, 1, 9])[y % 3],
+    'Tam Thai': f['Tả Phù'] + d, 'Bát Tọa': f['Hữu Bật'] - d, 'Thiên Giải': viet ? 8 + 2 * m : 8 + 2 * Math.floor(m / 2),
+    'Thiên La': 4, 'Địa Võng': 10,
+    // Năm sao này chỉ có trong nguồn Việt Nam
+    ...(viet ? { 'Lưu Hà': [9, 10, 7, 4, 5, 6, 8, 3, 11, 2][s], 'Văn Tinh': loc + 3, 'Đường Phù': loc + 5, 'Quốc Ấn': loc + 8, 'Địa Giải': 7 + m } : {}),
+  };
+  return Object.fromEntries(Object.entries(raw).map(([n, b]) => [n, mod(b, 12)]));
+}
 export const voids = (lunarYear: number): { tuan: [number, number]; triet: [number, number] } => {
   const { stem, branch } = yearPillar(lunarYear), e = mod(branch - stem - 2, 12), t = [8, 6, 4, 2, 0][stem % 5];
   return { tuan: [e, mod(e + 1, 12)], triet: [t, t + 1] };
@@ -115,6 +142,10 @@ export function tuviChart(input: Pick<BirthInput, 'gender' | 'asOf' | 'tuviSchoo
     ...fixedStars(l, school), 'Văn Xương': 10 - hour, 'Văn Khúc': 4 + hour, 'Địa Kiếp': 11 + hour, 'Địa Không': 11 - hour,
     'Hỏa Tinh': fire + (school === 'nghe' || forward ? hour : -hour), 'Linh Tinh': bell + (school === 'nghe' || !forward ? hour : -hour),
   };
+  const small: Record<string, number> = {
+    ...smallStars(l, input.gender, school), 'Thai Phụ': 6 + hour, 'Phong Cáo': 2 + hour, 'Ân Quang': 8 - hour + l.day, 'Thiên Quý': school === 'viet' ? 6 + hour - l.day : 2 + hour + l.day,
+    'Thiên Tài': life + y, 'Thiên Thọ': body + y, 'Thiên Thương': life + PALACES.indexOf('Nô Bộc'), 'Thiên Sứ': life + PALACES.indexOf('Tật Ách'), 'Đẩu Quân': y - (month - 1) + hour,
+  };
   const { tuan, triet } = voids(l.year);
   const star = (name: string, b: number): TuviStar => ({ name, bright: bright(name, b), hoa: hoa[name] ?? null });
   const at = (set: Record<string, number>, b: number) => Object.keys(set).filter(n => mod(set[n], 12) === b).map(n => star(n, b));
@@ -124,7 +155,7 @@ export function tuviChart(input: Pick<BirthInput, 'gender' | 'asOf' | 'tuviSchoo
     const extra: TuviStar[] = [...(tuan.includes(b) ? ['Tuần'] : []), ...(triet.includes(b) ? ['Triệt'] : [])].map(n => ({ name: n, bright: null, hoa: null }));
     const majors = at(major, b);
     return {
-      name, branch: b, branchName: BRANCHES[b], stemName: STEMS[stemAt(b)], isBody: b === body, major: majors, minor: [...at(minor, b), ...extra],
+      name, branch: b, branchName: BRANCHES[b], stemName: STEMS[stemAt(b)], isBody: b === body, major: majors, minor: [...at(minor, b), ...extra], others: at(small, b).map(x => x.name),
       borrowed: majors.length ? null : at(major, mod(b + 6, 12)).map(x => x.name),
       lifeStage: STAGES[mod(forward ? b - cucStart : cucStart - b, 12)], decadeAge: [from, from + 9], decadeYears: [l.year + from - 1, l.year + from + 8],
     };

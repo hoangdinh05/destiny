@@ -15,8 +15,12 @@ export interface RawInput {
   name: string;
   /** 'M' | 'F', hoặc 'nam' | 'nữ' */
   gender: string;
-  /** YYYY-MM-DD, dương lịch */
+  /** YYYY-MM-DD, theo lịch ghi ở `calendar` */
   dob: string;
+  /** Mặc định 'solar' (dương lịch) */
+  calendar?: 'solar' | 'lunar';
+  /** Chỉ dùng với âm lịch: sinh vào tháng nhuận */
+  leapMonth?: boolean;
   /** HH:MM theo đồng hồ địa phương; bỏ trống = không biết giờ sinh */
   birthTime?: string | null;
   /** Tên tỉnh/thành Việt Nam, hoặc tọa độ cụ thể */

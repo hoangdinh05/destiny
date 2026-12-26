@@ -16,6 +16,8 @@ import { buildCompatReport } from '../../lib/menhly/report/compat';
 import { toDocx, toHtmlBody, toMarkdown } from '../../lib/menhly/report/render';
 import { Counter, limitAi } from '../../lib/menhly/limit';
 import { handle, parsePerson } from '../../lib/menhly/request';
+import { notableStars } from '../../lib/menhly/data/text';
+import { PALACES, tuviChart } from '../../lib/menhly/systems/tuvi';
 import fixtures from './fixtures-tuvi-nghe.json';
 
 let passed = 0;
@@ -49,6 +51,16 @@ async function main() {
     const have = new Map(chart.palaces.map(p => [p.branch, { ages: p.decadeAge.join(','), stars: new Set([...p.major, ...p.minor].map(s => s.name + (s.hoa ?? ''))) }]));
     for (const text of palaces.split('|')) { const [b, , ages, stars] = text.split(':'), p = have.get(Number(b))!; eq(`Đại hạn ${date} cung ${b}`, p.ages, ages); eq(`Sao ${date} cung ${b}`, stars.split(',').filter(s => s && !p.stars.has(s)), []); }
   }
+
+  // Giáp Tý, 1 tháng 1, giờ Tý, nam: đếm tay theo quy tắc an sao
+  const jia = tuviChart({ gender: 'M', asOf: { year: 2026, month: 1, day: 1 }, tuviSchool: 'viet' }, { year: 1984, month: 1, day: 1, leap: false, yearName: 'Giáp Tý' }, 0);
+  const seat = (n: string) => jia.palaces.find(p => p.others.includes(n))?.branchName;
+  eq('Sao nhỏ Giáp Tý', ['Thái Tuế', 'Tuế Phá', 'Bạch Hổ', 'Bác Sĩ', 'Lực Sĩ', 'Quan Phủ', 'Thiên Quan', 'Thiên Phúc', 'Tam Thai', 'Bát Tọa', 'Quốc Ấn', 'Thai Phụ', 'Phong Cáo', 'Ân Quang', 'Thiên Quý', 'Đẩu Quân', 'Thiên Tài'].map(seat),
+    ['Tý', 'Ngọ', 'Thân', 'Dần', 'Mão', 'Sửu', 'Mùi', 'Dậu', 'Thìn', 'Tuất', 'Tuất', 'Ngọ', 'Dần', 'Dậu', 'Tỵ', 'Tý', 'Dần']);
+  const all = jia.palaces.flatMap(p => [...p.major, ...p.minor].map(s => s.name).filter(n => n !== 'Tuần' && n !== 'Triệt').concat(p.others));
+  eq('Mỗi sao chỉ an một lần', new Set(all).size, all.length); ok(`Đủ sao (${all.length + 14})`, all.length + 14 >= 100);
+  const notes = PALACES.flatMap(p => notableStars(p, all));
+  ok('Sao đáng nói đều có nghĩa, tối đa 3 mỗi cung', notes.length <= 36 && !notes.some(n => n.includes('undefined')) && all.every(n => PALACES.every(p => !notableStars(p, [n]).join().includes('undefined'))));
 
   /* ── Nhân tướng ── */
   ok('Nhân tướng đọc theo mô tả', run('nam', '2000-01-31', '07:30', 'Trần Thử', { face: { tran: 'cao_rong' } }).nhantuong.facts.readings.length === 1);
